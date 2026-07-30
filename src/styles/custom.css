@@ -1,0 +1,387 @@
+/* ---------------------------------------------------------------------- */
+/* Design tokens                                                          */
+/* ---------------------------------------------------------------------- */
+:root {
+  /* Core palette - deliberately not Bootstrap's default blue or the
+     generic AI-cliché terracotta/cream combination. */
+  --tf-ink: #1b2430;
+  --tf-ink-soft: #2b3646;
+  --tf-bg: #f5f7f8;
+  --tf-surface: #ffffff;
+  --tf-border: #e1e6ea;
+  --tf-text: #1b2430;
+  --tf-text-muted: #6b7785;
+
+  --tf-teal: #1f8a86;
+  --tf-teal-dark: #166b68;
+  --tf-teal-tint: #e3f3f2;
+
+  --tf-amber: #e2a83b;
+  --tf-amber-tint: #fbf0dc;
+
+  --tf-coral: #d9534f;
+  --tf-coral-tint: #fbe6e5;
+
+  --tf-green: #3fa76b;
+  --tf-green-tint: #e4f5ec;
+
+  --tf-slate: #6b7785;
+  --tf-slate-tint: #eef0f2;
+
+  --tf-radius: 10px;
+  --tf-radius-sm: 6px;
+  --tf-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tf-font-mono: 'JetBrains Mono', 'SFMono-Regular', monospace;
+
+  /* Bootstrap variable overrides */
+  --bs-primary: var(--tf-teal);
+  --bs-primary-rgb: 31, 138, 134;
+  --bs-body-font-family: var(--tf-font-ui);
+  --bs-body-color: var(--tf-text);
+  --bs-body-bg: var(--tf-bg);
+  --bs-border-color: var(--tf-border);
+  --bs-border-radius: var(--tf-radius-sm);
+  --bs-border-radius-lg: var(--tf-radius);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--tf-font-ui);
+  background-color: var(--tf-bg);
+  color: var(--tf-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn-primary {
+  background-color: var(--tf-teal);
+  border-color: var(--tf-teal);
+}
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--tf-teal-dark) !important;
+  border-color: var(--tf-teal-dark) !important;
+}
+.btn-outline-primary {
+  color: var(--tf-teal);
+  border-color: var(--tf-teal);
+}
+.btn-outline-primary:hover {
+  background-color: var(--tf-teal);
+  border-color: var(--tf-teal);
+}
+
+a {
+  color: var(--tf-teal);
+}
+a:hover {
+  color: var(--tf-teal-dark);
+}
+
+/* Visible keyboard focus everywhere - accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.form-control:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--tf-teal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* App shell                                                              */
+/* ---------------------------------------------------------------------- */
+.tf-navbar {
+  background-color: var(--tf-ink);
+  border-bottom: 1px solid var(--tf-ink-soft);
+}
+
+.tf-navbar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff !important;
+  font-size: 1.15rem;
+}
+
+.tf-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.75) !important;
+  font-weight: 500;
+}
+.tf-navbar .nav-link.active,
+.tf-navbar .nav-link:hover {
+  color: #ffffff !important;
+}
+
+.tf-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--tf-teal), #0f6f6a);
+  color: white;
+  font-weight: 800;
+  font-size: 0.85rem;
+  margin-right: 0.5rem;
+}
+
+.tf-page {
+  min-height: calc(100vh - 56px);
+}
+
+.tf-auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--tf-ink) 0%, var(--tf-ink) 42%, var(--tf-bg) 42%);
+}
+
+.tf-auth-card {
+  border: none;
+  border-radius: var(--tf-radius);
+  box-shadow: 0 20px 45px rgba(27, 36, 48, 0.18);
+}
+
+.tf-auth-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--tf-teal), #0f6f6a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Cards                                                                  */
+/* ---------------------------------------------------------------------- */
+.tf-card {
+  border: 1px solid var(--tf-border);
+  border-radius: var(--tf-radius);
+  background-color: var(--tf-surface);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.tf-card:hover {
+  box-shadow: 0 8px 20px rgba(27, 36, 48, 0.07);
+}
+
+.tf-project-card {
+  cursor: pointer;
+  height: 100%;
+}
+.tf-project-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Kanban board                                                           */
+/* ---------------------------------------------------------------------- */
+.tf-board-col {
+  background-color: rgba(27, 36, 48, 0.03);
+  border-radius: var(--tf-radius);
+  padding: 0.75rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tf-board-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.35rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tf-text-muted);
+}
+
+.tf-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+}
+
+.tf-task-card {
+  border: 1px solid var(--tf-border);
+  border-left: 4px solid var(--tf-slate);
+  border-radius: var(--tf-radius-sm);
+  background: var(--tf-surface);
+  padding: 0.7rem 0.8rem;
+}
+
+.tf-task-card.priority-LOW {
+  border-left-color: var(--tf-slate);
+}
+.tf-task-card.priority-MEDIUM {
+  border-left-color: var(--tf-teal);
+}
+.tf-task-card.priority-HIGH {
+  border-left-color: var(--tf-amber);
+}
+.tf-task-card.priority-URGENT {
+  border-left-color: var(--tf-coral);
+}
+
+.tf-task-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+
+.tf-task-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+
+.tf-id-chip {
+  font-family: var(--tf-font-mono);
+  font-size: 0.68rem;
+  color: var(--tf-text-muted);
+}
+
+.tf-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--tf-teal-tint);
+  color: var(--tf-teal-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Badge tints - shared status/priority color language */
+.tf-badge-LOW,
+.tf-badge-TODO {
+  background-color: var(--tf-slate-tint) !important;
+  color: var(--tf-slate) !important;
+}
+.tf-badge-MEDIUM,
+.tf-badge-IN_PROGRESS {
+  background-color: var(--tf-teal-tint) !important;
+  color: var(--tf-teal-dark) !important;
+}
+.tf-badge-HIGH,
+.tf-badge-IN_REVIEW {
+  background-color: var(--tf-amber-tint) !important;
+  color: #8a6416 !important;
+}
+.tf-badge-URGENT,
+.tf-badge-CANCELLED {
+  background-color: var(--tf-coral-tint) !important;
+  color: var(--tf-coral) !important;
+}
+.tf-badge-DONE {
+  background-color: var(--tf-green-tint) !important;
+  color: var(--tf-green) !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Empty / loading / error states                                        */
+/* ---------------------------------------------------------------------- */
+.tf-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--tf-text-muted);
+}
+.tf-empty-state .tf-empty-icon {
+  font-size: 2.25rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.55;
+}
+
+.tf-skeleton {
+  background: linear-gradient(90deg, var(--tf-slate-tint) 25%, #e6e9eb 37%, var(--tf-slate-tint) 63%);
+  background-size: 400% 100%;
+  animation: tf-shimmer 1.4s ease infinite;
+  border-radius: var(--tf-radius-sm);
+}
+@keyframes tf-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Responsive                                                             */
+/* ---------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .tf-board {
+    overflow-x: auto;
+    display: flex;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+  .tf-board-col {
+    min-width: 82vw;
+    flex: 0 0 auto;
+  }
+  .tf-auth-shell {
+    background: var(--tf-ink);
+  }
+}
+
+@media (min-width: 768px) {
+  .tf-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Drag and drop (kanban board)                                          */
+/* ---------------------------------------------------------------------- */
+.tf-task-card[draggable='true'] {
+  cursor: grab;
+}
+.tf-task-card-dragging {
+  opacity: 0.45;
+}
+.tf-task-card-dropover {
+  box-shadow: 0 0 0 2px var(--tf-teal) inset;
+}
+.tf-board-col-dragover {
+  background-color: var(--tf-teal-tint);
+  outline: 2px dashed var(--tf-teal);
+  outline-offset: -2px;
+}
+.tf-board-col-invalid.tf-board-col-dragover {
+  background-color: var(--tf-coral-tint);
+  outline-color: var(--tf-coral);
+}
